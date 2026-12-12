@@ -159,6 +159,14 @@ függvény másodlagos() {
 See the [examples](./examples/src/main.rs) to get a rough sense of the whole
 syntax. It's that egyszerű.
 
+## VS Code snippets
+
+This repo includes workspace VS Code snippets in
+[`.vscode/rozsda.code-snippets`](./.vscode/rozsda.code-snippets) (Hungarian
+keyword completions like `függvény`, `struktúra`, `egyeztet`, `minden`, etc.).
+They are picked up automatically when you open the workspace in VS Code and can
+be committed to git with the project.
+
 ## Supported keywords / aliases
 
 The macro replaces Hungarian identifiers with Rust identifiers at token level.

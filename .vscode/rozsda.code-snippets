@@ -1,0 +1,182 @@
+{
+  "Rozsda block": {
+    "scope": "rust",
+    "prefix": ["rozsda", "rd"],
+    "body": [
+      "rozsda::rozsda! {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda macro block"
+  },
+  "Rozsda fő": {
+    "scope": "rust",
+    "prefix": ["fo", "main_rozsda"],
+    "body": [
+      "rozsda::rozsda! {",
+      "\tfüggvény fő() {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Rozsda main function"
+  },
+  "Függvény": {
+    "scope": "rust",
+    "prefix": ["fuggveny", "fn_hu"],
+    "body": [
+      "függvény ${1:név}(${2}) ${3:-> ${4:Típus} }{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda függvény"
+  },
+  "Publikus függvény": {
+    "scope": "rust",
+    "prefix": ["pubfuggveny", "pfn_hu"],
+    "body": [
+      "nyilvános függvény ${1:név}(${2}) ${3:-> ${4:Típus} }{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda publikus függvény"
+  },
+  "Legyen": {
+    "scope": "rust",
+    "prefix": ["legyen", "let_hu"],
+    "body": [
+      "legyen ${1:változó} ${2:név} = ${0:érték};"
+    ],
+    "description": "Rozsda legyen binding"
+  },
+  "Ha különben": {
+    "scope": "rust",
+    "prefix": ["ha", "if_hu"],
+    "body": [
+      "ha ${1:feltétel} {",
+      "\t$2",
+      "} különben {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda ha/különben"
+  },
+  "Egyeztet": {
+    "scope": "rust",
+    "prefix": ["egyeztet", "match_hu"],
+    "body": [
+      "egyeztet ${1:érték} {",
+      "\t${2:minta} => ${3:kifejezés},",
+      "\t_ => ${0:alapértelmezett},",
+      "}"
+    ],
+    "description": "Rozsda egyeztet/match"
+  },
+  "Minden ciklus": {
+    "scope": "rust",
+    "prefix": ["minden", "for_hu"],
+    "body": [
+      "minden ${1:elem} ebben ${2:iterátor} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda for ciklus"
+  },
+  "Amíg": {
+    "scope": "rust",
+    "prefix": ["amig", "while_hu"],
+    "body": [
+      "amíg ${1:feltétel} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda while ciklus"
+  },
+  "Ciklus": {
+    "scope": "rust",
+    "prefix": ["ciklus", "loop_hu"],
+    "body": [
+      "ciklus {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda loop"
+  },
+  "Struktúra": {
+    "scope": "rust",
+    "prefix": ["struktura", "struct_hu"],
+    "body": [
+      "struktúra ${1:Név} {",
+      "\t${2:mező}: ${3:Típus},$0",
+      "}"
+    ],
+    "description": "Rozsda struktúra"
+  },
+  "Felsorolás": {
+    "scope": "rust",
+    "prefix": ["felsorolas", "enum_hu"],
+    "body": [
+      "felsorolás ${1:Név} {",
+      "\t${2:Variáns},$0",
+      "}"
+    ],
+    "description": "Rozsda enum"
+  },
+  "Jellemvonás": {
+    "scope": "rust",
+    "prefix": ["jellem", "trait_hu"],
+    "body": [
+      "jellemvonás ${1:Név} {",
+      "\tfüggvény ${2:metódus}(&önmaga)${3: -> ${4:Típus}};$0",
+      "}"
+    ],
+    "description": "Rozsda trait"
+  },
+  "Kivitelezés": {
+    "scope": "rust",
+    "prefix": ["kivitelezes", "impl_hu"],
+    "body": [
+      "kivitelezés ${1:Típus} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda impl"
+  },
+  "Kivitelezés jellemvonáshoz": {
+    "scope": "rust",
+    "prefix": ["impltrait_hu", "kivitelezesehhez"],
+    "body": [
+      "kivitelezés ${1:Jellemvonás} ehhez ${2:Típus} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda trait impl"
+  },
+  "Sorkiír": {
+    "scope": "rust",
+    "prefix": ["sorkiir", "println_hu"],
+    "body": [
+      "sorkiír!(\"${1:{}}\", ${0:érték});"
+    ],
+    "description": "Rozsda println"
+  },
+  "Eredmény visszatérés": {
+    "scope": "rust",
+    "prefix": ["eredmeny", "result_hu"],
+    "body": [
+      "Eredmény<${1:Típus}, ${2:Zsinór}>"
+    ],
+    "description": "Rozsda Result típus"
+  },
+  "Teszt": {
+    "scope": "rust",
+    "prefix": ["teszt", "test_hu"],
+    "body": [
+      "#[teszt]",
+      "függvény ${1:teszt_neve}() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Rozsda teszt"
+  }
+}

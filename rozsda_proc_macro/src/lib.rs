@@ -80,6 +80,7 @@ fn replace_ident(ident: Ident) -> Option<TokenTree> {
         "Maga" => "Self",
         "maga" => "self",
         "sorkiír" => "println",
+        "sorkiir" => "println",
         "nyomtat" => "print",
         "formáz" => "format",
         "hiba_keres" => "dbg",
