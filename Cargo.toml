@@ -3,3 +3,4 @@ members = [
     "rozsda_proc_macro",
     "examples"
 ]
+resolver = "2"

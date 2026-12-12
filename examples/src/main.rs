@@ -4,31 +4,32 @@ rozsda::rozsda! {
     használj std::collections::Hasítótábla mint Tábla;
 
     jellemvonás KulcsÉrték {
-        függvény ír(&önmaga, kulcs: Zsinór, érték: Zsinór);
+        függvény ír(&változó önmaga, kulcs: Zsinór, érték: Zsinór);
         függvény olvas(&önmaga, kulcs: Zsinór) -> Eredmény<Talán<&Zsinór>, Zsinór>;
     }
 
-    statikus megváltoztatható SZÓTÁR: Talán<Tábla<Zsinór, Zsinór>> = Semennyi;
+    struktúra Konkrét {
+        tároló: Tábla<Zsinór, Zsinór>,
+    }
 
-    struktúra Konkrét;
-
-    kivitelezés KulcsÉrték ehhez Konkrét {
-        függvény ír(&önmaga, kulcs: Zsinór, érték: Zsinór) {
-            legyen szótár = veszélyes {
-                SZÓTÁR.megszerez_vagy_beilleszt_ezzel(Alapértelmezett::alapértelmezett)
-            };
-            szótár.beszúr(kulcs, érték);
-        }
-        függvény olvas(&önmaga, kulcs: Zsinór) -> Eredmény<Talán<&Zsinór>, Zsinór> {
-            ha legyen Néhány(szótár) = veszélyes { SZÓTÁR.mint_referencia() } {
-                Jó(szótár.megszerez(&kulcs))
-            } különben {
-                Jaj("nincs szótár".ebbe())
+    kivitelezés Konkrét {
+        függvény új() -> Önmaga {
+            Önmaga {
+                tároló: Tábla::új(),
             }
         }
     }
 
-    nyilvános(láda) függvény talán(i: u32) -> Talán<Eredmény<u32, Zsinór>> {
+    kivitelezés KulcsÉrték ehhez Konkrét {
+        függvény ír(&változó önmaga, kulcs: Zsinór, érték: Zsinór) {
+            önmaga.tároló.beszúr(kulcs, érték);
+        }
+        függvény olvas(&önmaga, kulcs: Zsinór) -> Eredmény<Talán<&Zsinór>, Zsinór> {
+            Jó(önmaga.tároló.megszerez(&kulcs))
+        }
+    }
+
+    nyilvános(láda) függvény talán(i: egész32) -> Talán<Eredmény<egész32, Zsinór>> {
         ha i % 2 == 1 {
             ha i == 42 {
                 Néhány(Jaj(Zsinór::ebből("bazdmeg")))
@@ -40,15 +41,14 @@ rozsda::rozsda! {
         }
     }
 
-    aszinkron függvény példa() {
-    }
+    aszinkron függvény példa() {}
 
     aszinkron függvény második_példa() {
         példa().megvár;
     }
 
     függvény fő() {
-        legyen megváltoztatható x = 31;
+        legyen változó x = 31;
 
         egyeztet x {
             42 => {
@@ -62,7 +62,7 @@ rozsda::rozsda! {
                 félbeszakít i;
             };
 
-            amíg nincs x < val {
+            amíg x < val {
                 x += 1;
             }
 
@@ -73,10 +73,13 @@ rozsda::rozsda! {
             };
         }
 
-        // másodlagos();
+        legyen változó kv = Konkrét::új();
+        kv.ír("kulcs".ebbe(), "érték".ebbe());
+        legyen _ = kv.olvas("kulcs".ebbe());
+        legyen _ = második_példa();
     }
 
-    #[megenged(code_inaccessible)]
+    #[megenged(elérhetetlen_kód)]
     függvény másodlagos() {
         bazdmeg!("óh ne"); // for the true Hungarian experience
         kurva_anyját!("mi a rák"); // for friends who want to be more articulate
